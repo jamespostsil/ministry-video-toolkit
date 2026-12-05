@@ -73,7 +73,7 @@ export type Beat =
   | { kind: "beforeafter"; start: number; end: number; photos: [BeatPhoto, BeatPhoto]; labels?: [string, string]; wipeAt?: number; split?: number }
   // each photo pops up beside a map, joined to its own place (lat, lon in degrees; south and west are negative)
   | { kind: "map"; start: number; end: number; photos: MapPhoto[]; title?: string; revealAt?: number[] }
-  // ---- layouts that keep the speaker on screen (components/SpeakerLayouts.tsx) ----
+  // ---- layouts that keep the speaker on screen (components/SpeakerLayouts.tsx): beside, corner, panel ----
   // the live shot moves into a panel on one side, cropped to the speaker, with photos (one at a time, at
   // showAt) and/or words (a title and lines, each arriving at linesAt) on the other side.
   // speaker: the box to crop to, when it isn't the project's (project.json "speaker").
@@ -101,6 +101,31 @@ export type Beat =
       shape?: "rounded" | "circle";
       size?: number;
       speaker?: SpeakerBox;
+    }
+  // the live shot stays full screen with the speaker on one side (side: "left", the default, or "right"); a
+  // semi-transparent scrim covers the other side, with a title, subtitle and lines (each arriving at linesAt) and
+  // optionally photos (one at a time, at showAt) on it. Footage filmed that way (the speaker box's middle within 40%
+  // of the width from their side) is left as it is; otherwise the shot pans and zooms (at most `zoom` times,
+  // default 1.5) to put the box's middle on the third line.
+  // scrimFrom: where the scrim begins, as a fraction of the width from the speaker's side (default: just past the
+  // speaker box, from 0.5 to 0.62). scrimOpacity: 0-1, default 0.68. blur: px of blur behind the scrim, default 0.
+  // Back-to-back `panel` beats on the same side join: the framing and scrim stay, and only the words change.
+  | {
+      kind: "panel";
+      start: number;
+      end: number;
+      side?: "left" | "right";
+      title?: string;
+      subtitle?: string;
+      lines?: string[];
+      linesAt?: number[];
+      photos?: BeatPhoto[];
+      showAt?: number[];
+      speaker?: SpeakerBox;
+      zoom?: number;
+      scrimFrom?: number;
+      scrimOpacity?: number;
+      blur?: number;
     }
   // words over the live shot, with a scrim behind the words only
   | { kind: "quote"; start: number; end: number; lines: [string, string]; heading?: string; linesAt?: number }

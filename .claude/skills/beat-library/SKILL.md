@@ -27,6 +27,7 @@ Start from the *shape of the content*, not from what looks nice.
 | Then and now: two photos | **Before and after** (`beforeafter`) | A line wipes from the first to the second. `split: 0.5` stops it half way, for two photos of the same view |
 | Photos captioned with a place (a language and country) | **On a map** (`map`) | Each photo pops up joined to its own place; the map frames itself around the places given. The caption and credit sit under each photo, never over it, and a photo squarer than 1.3:1 is shown whole over a blurred copy, so heads and Bibles are never cropped off |
 | A photo, or a few words, while the viewer should still see the speaker's face (a thank-you, the ask, a story about a person) | **Beside the speaker** (`beside`) | The live shot moves into a panel on one side, cropped in on the speaker; the photo or words take the other side |
+| A section's points, a few words, or one photo, with the speaker still full size on camera | **Speaker with side panel** (`panel`) | The live shot stays full screen with the speaker on one side; a semi-transparent scrim across the other side carries a title, lines and an optional photo. Best on footage filmed with the speaker on a third, which it leaves untouched |
 | Photos that deserve the whole screen, with the speaker still present | **Speaker in the corner** (`corner`) | The photo fills the frame; the speaker stays in a small window (`shape: "circle"` for one person) |
 | An ask, while the speaker keeps talking | **Call-to-action** | Words beside them over the live shot |
 | A person's photos under their name (a family update) | **Row** with `title` and `revealAt` | The name on top; each photo comes in on its own words |
@@ -314,9 +315,9 @@ instead.
 
 ---
 
-## Layouts that keep the speaker on screen (`beside`, `corner`)
+## Layouts that keep the speaker on screen (`beside`, `corner`, `panel`)
 
-These two are not overlays and not ordinary photo beats. The panel **starts as the whole live shot** and shrinks
+These are not overlays and not ordinary photo beats. The panel **starts as the whole live shot** and shrinks
 into place while cropping in on the speaker, then grows back at the end, so the speaker never blinks out.
 
 - **Leave the live shot before and after them.** Don't butt one against another graphic: it would cut from that
@@ -329,9 +330,33 @@ into place while cropping in on the speaker, then grows back at the end, so the 
 - **`side`** puts the speaker on the left (default) or right. Put them on the side they already stand on.
 - **`corner`** defaults to the bottom right; the caption moves to the other side by itself.
 
+### Speaker with side panel (`panel`)
+
+The live shot is never shrunk or framed: it stays full screen, with the speaker on the third line and a semi-transparent
+scrim across the other side. On the scrim: `title`, `subtitle` (accent colour), `lines` (each arriving at
+`linesAt`, seconds from the beat's start) and, optionally, `photos` (shown whole, one at a time, at `showAt`).
+
+- **Filmed for it, it changes nothing.** When the middle of the `speaker` box is already within 40% of the width
+  from their side, the footage is left exactly as shot and only the scrim slides in. This is the look to ask for
+  when someone films: the speaker on the left third, empty wall or background on the right.
+- **Filmed centred, it reframes.** The shot pans and zooms to put the middle of the box on the third line, up to
+  `zoom` (default 1.5). A tight one-person box works well; a wide two-person box zooms in a lot and still reaches
+  under the scrim (the scrim's soft edge makes a shoulder under it acceptable; a face is not). Render a still
+  and look. Lower `zoom` for low-resolution footage: 1.5x of 1080p is soft.
+- **`side`** is the speaker's side: `"left"` (default) or `"right"`. Put them on the side they already sit on.
+- **`scrimFrom`** is where the scrim begins, as a fraction of the width from the speaker's side. By default it starts
+  just past the speaker box, between 0.5 and 0.62, so a generous box gives a narrower column of words. The words
+  column is the scrim minus 80px each side: at 0.62 that is about 570px, enough for a short title and 3 or 4 short
+  lines. `scrimOpacity` (default 0.68) and `blur` (px, default 0; 12 to 20 frosts busy backgrounds) change its look.
+- **Back-to-back `panel` beats on the same side join:** the framing and scrim hold, and only the words change
+  (out over the last 0.4s of one, in over the first 0.4s of the next). Use that for a section with several points
+  or a photo after a list, instead of one long beat. Keep `speaker`, `zoom` and `scrimFrom` the same across a run,
+  or the framing jumps at the join.
+- **Leave the live shot before and after a run**, as for `beside`: the move in and out is the transition.
+
 ### Setting `speaker`
 
-Both crop the footage to project.json `"speaker"`: a box around the head and shoulders that must stay in view, as
+All three crop or reframe the footage to project.json `"speaker"`: a box around the head and shoulders that must stay in view, as
 fractions of the footage frame (`x`, `y` of its top-left corner, then `w`, `h`). **Measure it once per video**, on
 a still (`npm run still -- <project> <seconds>`): for one person, shoulder to shoulder and from just above the
 hair to mid-chest; for two people standing together, around both. The example's two-person shot is

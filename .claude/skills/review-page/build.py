@@ -10,7 +10,7 @@ data.json:
     "accent": "#3a4720",                             # optional, the page's main colour
     "sentences": [{"id": "1.1", "text": "...", "t": 3.5}, ...],   # t: when it starts in the video (s); one card each
         # optional per card, as on the storyboard: "section" (a thin divider where it changes; a section can be marked
-        # good at once), "group" (cards of one moment share their photos and words), "layout" ("cover" | "blur" | "row" | "slider" | "scatter" | "grid" | "onebyone" | "stack" | "feature" | "beforeafter" | "map" | "beside" | "corner": how the video shows this moment's photos now;
+        # good at once), "group" (cards of one moment share their photos and words), "layout" ("cover" | "blur" | "row" | "slider" | "scatter" | "grid" | "onebyone" | "stack" | "feature" | "beforeafter" | "map" | "beside" | "panel" | "corner": how the video shows this moment's photos now;
         # the card's "Layout" button lets the reviewer ask for another, saved as layout-v<N>/<group>), "screen": [{"label", "text",
         # "id"?}] (the words on screen), "pictures": [{"id", "file", "caption", "credit", "rights"}] (the photos, in
         # order; their thumbnails pics/<id>.t.jpg and pics/<id>.jpg are published next to the page: --photos/--crops/

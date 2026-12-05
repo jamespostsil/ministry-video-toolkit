@@ -21,8 +21,10 @@ storyboard.json: {"title", "draft": N, "shots": [{"id", "key"?, "section", "beat
     (each fills the screen in turn), "stack" (large photos on one pile), "feature" (one large, the rest small beside
     it), "beforeafter" (2 photos, a line wiping across), "map" (each photo joined to its place: give those pictures
     "lat" and "lon"), "beside" (the speaker in a panel on one side, the photo on the other; "side": "right" swaps
-    them) and "corner" (the photo on the whole screen, the speaker in a small window). For the last two the page
-    crops the speaker out of the shot's own picture with the top-level "speaker" box ({x, y, w, h} as fractions of
+    them), "corner" (the photo on the whole screen, the speaker in a small window) and "panel" (the shot full
+    screen with the speaker on one side, the words on screen and the first photo on a soft scrim across the other
+    side; "side": "right" swaps them, "zoom" and "scrimFrom" as in the beat; it needs no photos). For these three the page
+    crops or reframes the speaker from the shot's own picture with the top-level "speaker" box ({x, y, w, h} as fractions of
     the frame: copy it from project.json), or the shot's own "speaker". It follows the reviewer's order, captions and permissions as they
     change them. The reviewer can change it with the card's "Layout" button, which shows a small example of each
     layout that suits the number of photos (layouts/*.mp4 and *.jpg, copied to the out folder).
@@ -34,7 +36,7 @@ storyboard.json: {"title", "draft": N, "shots": [{"id", "key"?, "section", "beat
   - screen: the words that appear on screen: [{"label", "text"}]. The page draws them on the picture where the video
     puts them, chosen by label: "Title card: top line" / "Title card: title" / "Title card: names" / "Title card: date";
     "Heading", "Subtitle", "Line N", "Word N", "Logo" (the --logo image) in the upper-left name plate; "Card" (the
-    Thank you card); "Title" across the top (a row's or slider's title). Any other label is listed only.
+    Thank you card; the shot's "card": {"side": "right", "background": CSS} moves or recolours it); "Title" across the top (a row's or slider's title). Any other label is listed only.
     Photo captions and credits are drawn on their photo.
   - id: the picture's name: <pictures>/<id>.png (default pictures folder: local/storyboard beside the json).
   - key: what identifies the shot across drafts when its picture changes (default: id).
@@ -203,7 +205,7 @@ for s in sb["shots"]:
     screen = s.get("screen", [])
     sdiffs = line_diffs(prev_screen.get(key) if prev is not None else None, [x["text"] for x in screen])
     pics = [picture(p) for p in s.get("pictures", [])]
-    shots.append({"img": img, "key": key, "section": s["section"], "beat": s.get("beat", ""), "layout": s.get("layout", ""), "maxHeight": s.get("maxHeight"), "group": s.get("group"), "show": s.get("show"), "side": s.get("side"), "speaker": s.get("speaker"), "note": s.get("note", ""),
+    shots.append({"img": img, "key": key, "section": s["section"], "beat": s.get("beat", ""), "layout": s.get("layout", ""), "maxHeight": s.get("maxHeight"), "group": s.get("group"), "show": s.get("show"), "side": s.get("side"), "speaker": s.get("speaker"), "zoom": s.get("zoom"), "scrimFrom": s.get("scrimFrom"), "card": s.get("card"), "note": s.get("note", ""),
                   "lines": s["lines"], "en": s.get("en", []), "boxes": s.get("boxes", boxes.get(img, [])), "diffs": diffs,
                   "pictures": pics, "sketch": bool(s.get("sketch")), "screen": screen, "sdiffs": sdiffs,
                   "isNew": prev is not None and key not in prev})

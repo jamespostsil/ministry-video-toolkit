@@ -23,7 +23,7 @@ Writes into <out folder>:
   photos.json          {picture id: {file, width, height, caption, credit, rights}} for beats.ts (photos used only)
   photo-order.json     {group: [picture ids in the reviewer's order]}: the photos each moment shows, in order
   photo-layouts.json   {group: {layout, planned, photos}}: how each moment's photos are shown ("cover", "blur", "row",
-                       "slider", "scatter", "grid", "onebyone", "stack", "feature", "beforeafter", "map", "beside", "corner"): the reviewer's choice from the page's Layout button, or the planned one
+                       "slider", "scatter", "grid", "onebyone", "stack", "feature", "beforeafter", "map", "beside", "corner", "panel"): the reviewer's choice from the page's Layout button, or the planned one
   photo-credits.txt    the end screen's line, e.g. "Photos by Wycliffe, SIL PNG, and Jane Smith"
 """
 import argparse, glob, json, os, re, sys
@@ -151,7 +151,7 @@ json.dump(final, open(os.path.join(a.out, "photo-order.json"), "w", encoding="ut
 
 # each moment's layout: the reviewer's choice (layout/<group>) while it suits the number of photos, else the storyboard's
 FITS = {"cover": (1, 1), "blur": (1, 1), "row": (2, 3), "slider": (2, 99), "scatter": (2, 99), "grid": (4, 9), "onebyone": (2, 12),
-        "stack": (2, 8), "feature": (3, 6), "beforeafter": (2, 2), "map": (2, 8), "beside": (1, 6), "corner": (1, 12)}
+        "stack": (2, 8), "feature": (3, 6), "beforeafter": (2, 2), "map": (2, 8), "beside": (1, 6), "corner": (1, 12), "panel": (0, 6)}
 fits = lambda L, n: L in FITS and FITS[L][0] <= n <= FITS[L][1]
 planned = {}
 for s_ in sb["shots"]:

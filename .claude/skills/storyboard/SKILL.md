@@ -167,11 +167,14 @@ after another**, **Speaker on screen**. A new layout goes into one of these list
 | On a map (`map`) | 2 to 8 |
 | Beside the speaker (`beside`) | 1 to 6 |
 | Speaker in the corner (`corner`) | 1 to 12 |
+| Speaker with side panel (`panel`) | 0 to 6 |
 
 - **On a map** joins each photo to its place: give those `pictures` a `"lat"` and `"lon"` (degrees; south and west
   are negative) when you write storyboard.json, from the place in each caption. If the reviewer chooses it for
   photos that have none, look the places up when you change the beat.
-- **Beside the speaker** and **Speaker in the corner** crop the speaker out of the shot's own picture, so that
+- **Speaker with side panel** needs no photos: give a words-only scene `"layout": "panel"` and its words on screen
+  ("Heading", "Subtitle", "Line N") are drawn in the scrim's column. With a photo, the first one sits under the words.
+- **Beside the speaker**, **Speaker in the corner** and **Speaker with side panel** crop or reframe the speaker from the shot's own picture, so that
   picture should be the footage frame from that moment. Copy project.json's `"speaker"` box to the top of
   storyboard.json (`"speaker": {x, y, w, h}`), or the picture will crop to the middle of the frame.
 
@@ -180,7 +183,7 @@ after another**, **Speaker on screen**. A new layout goes into one of these list
 - A choice is saved as `layout/<group>` `{layout, original, photos}`. `export_photos.py` reads it with the other
   edits and writes `photo-layouts.json`, listing every moment whose layout changed: change those beats' `kind`
   in `beats.ts` to match (a `slider` or `scatter` needs a `title`; a `row` and every newer layout needs each
-  photo's width and height; `map` needs each photo's `lat` and `lon`; `beside` and `corner` need a gap of live
+  photo's width and height; `map` needs each photo's `lat` and `lon`; `beside`, `corner` and `panel` need a gap of live
   footage before and after: see the `beat-library` skill).
 - If photos are added or removed so the chosen layout no longer suits, the page and the export fall back to the
   usual one for that many photos.

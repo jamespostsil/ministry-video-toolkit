@@ -76,7 +76,7 @@ export type ProjectJson = {
    *  only: the overlay layouts sit in the top ~410px, so a measured bottom
    *  smaller than that means overlays will reach someone. Default 960 / 410. */
   overlaySafeArea?: { right: number; bottom: number };
-  /** Where the speaker is in the footage, for the layouts that crop in on them (`beside`, `corner`): a box
+  /** Where the speaker is in the footage, for the layouts that crop in on them (`beside`, `corner`, `panel`): a box
    *  around the head and shoulders that must stay in view, as fractions of the footage frame. MEASURE THIS on
    *  your own footage (see the beat-library skill). Default: the middle 60% of the width, nearly full height. */
   speaker?: SpeakerBox;

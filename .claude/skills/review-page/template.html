@@ -1,3 +1,4 @@
+<meta charset="utf-8">
 <title>__TITLE__</title>
 <style>
 /* Video review page: the video on the left (pause it and click the picture to pin a note on that spot), one card
@@ -263,11 +264,12 @@ const LAYOUTS = [["cover", "Fill the screen", "One photo, edge to edge. Its edge
   ["beforeafter", "Before and after", "A line wipes across from the first photo to the second.", 2, 2, true],
   ["map", "On a map", "Each photo pops up beside a map, joined to its own place.", 2, 8, true],
   ["beside", "Beside the speaker", "You stay on screen on one side, with the photo beside you.", 1, 6, true],
-  ["corner", "Speaker in the corner", "The photo fills the screen and you stay in a small window.", 1, 12, true]];
+  ["corner", "Speaker in the corner", "The photo fills the screen and you stay in a small window.", 1, 12, true],
+  ["panel", "Speaker with side panel", "You stay on screen on one side; the words and a photo sit on a soft panel across the other.", 0, 6, true]];
 const LAY = {};   // group -> {orig (the video's layout, if the data says), cur, btn}
 // the chooser shows the layouts in four groups, in this order
 const LAY_GROUPS = [["One photo", ["cover", "blur"]], ["Photos together", ["row", "grid", "feature", "map", "beforeafter"]],
-  ["Photos one after another", ["onebyone", "stack", "slider", "scatter"]], ["Speaker on screen", ["beside", "corner"]]];
+  ["Photos one after another", ["onebyone", "stack", "slider", "scatter"]], ["Speaker on screen", ["beside", "corner", "panel"]]];
 const LAY_SORTED = LAY_GROUPS.flatMap(([g, ids]) => ids.map((id) => [g, LAYOUTS.find((l) => l[0] === id)]).filter((x) => x[1]))
   .concat(LAYOUTS.filter((l) => !LAY_GROUPS.some(([, ids]) => ids.includes(l[0]))).map((l) => ["Other", l]));
 const layName = (id) => (LAYOUTS.find((l) => l[0] === id) || [0, ""])[1];

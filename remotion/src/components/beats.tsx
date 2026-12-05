@@ -11,7 +11,7 @@ import { Counter } from "./Counter";
 import { YouTubeThumbnail } from "./Thumbnail";
 import { Globe } from "./Globe";
 import { Grid, OneAtATime, Stack, Feature, BeforeAfter, PhotoMap } from "./PhotoLayouts";
-import { Beside, Corner } from "./SpeakerLayouts";
+import { Beside, Corner, SidePanel } from "./SpeakerLayouts";
 import { Video } from "@remotion/media";
 const EASE_OUT = Easing.out(Easing.cubic);
 
@@ -603,6 +603,8 @@ export const BeatContent: React.FC<{ beat: Beat; durFrames: number }> = ({ beat,
       return <Beside beat={beat} durFrames={durFrames} />;
     case "corner":
       return <Corner beat={beat} durFrames={durFrames} />;
+    case "panel":
+      return <SidePanel beat={beat} durFrames={durFrames} />;
     case "quote":
       return <CallToAction beat={beat} durFrames={durFrames} />;
     case "heading":

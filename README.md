@@ -97,6 +97,7 @@ the recording.
 | Before and after photos (`beforeafter`) | Two photos; a line wipes from one to the other | Then and now |
 | On a map (`map`) | Each photo pops up joined to its place on a map | Photos from named places |
 | Beside the speaker (`beside`) | You move to one side of the screen; a photo or a few words take the other | Keeping your face on screen with a photo, a thank-you or the ask |
+| Speaker with side panel (`panel`) | You stay full size on one side of the screen; a soft see-through panel across the other side carries words or a photo | Section points and short lists while you keep talking; best if you film yourself on the left or right third |
 | Speaker in the corner (`corner`) | The photo fills the screen; you stay in a small window | Photos that deserve the whole screen while you talk |
 | Before / after (`compare`) | Two columns, each side appearing on its own word | "Used to take weeks, now days" |
 | Thank you (`thankyou`) | A small brand-coloured card beside you | A moment, not information |
